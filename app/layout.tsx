@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk, Martian_Mono, Geist } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+import LightRays from "@/components/LightRays";
+import Navbar from "@/components/Navbar";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+
+const schibstedGrotesk = Schibsted_Grotesk({
+  variable: "--font-schibsted_grotesk",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const martianMono = Martian_Mono({
+  variable: "--font-martian_mono",
   subsets: ["latin"],
 });
 
@@ -23,11 +28,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={cn("font-sans", geist.variable)}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+        className={`${schibstedGrotesk.variable} ${martianMono.variable} antialiased`}
+      > 
+    <Navbar/>
+        <div className="absolute w-full h-full z-[-1]">
+          <LightRays
+            raysOrigin="top-center"
+            raysColor="#228B22"
+            raysSpeed={1}
+            lightSpread={0.5}
+            rayLength={1}
+            followMouse={true}
+            mouseInfluence={0.1}
+            noiseAmount={0}
+            distortion={0}
+            className="custom-rays"
+            pulsating={false}
+            fadeDistance={1}
+            saturation={1}
+          />
+          </div>
+          {children}
       </body>
     </html>
   );
